@@ -19,7 +19,10 @@ export class Player{
   addEventListener('keyup',e=>this.keys.delete(e.code));
   this.dom.addEventListener('mousemove',e=>{if(document.pointerLockElement===this.dom&&this.enabled){this.yaw-=e.movementX*.002*this.sensitivity;this.pitch=Math.max(-.8,Math.min(.5,this.pitch-e.movementY*.0017*this.sensitivity))}});
   this.dom.addEventListener('mousedown',e=>{if(!this.enabled)return;if(document.pointerLockElement!==this.dom&&!matchMedia('(pointer:coarse)').matches){this.dom.requestPointerLock?.();return}if(e.button===0)this.fire(false);if(e.button===2)this.fire(true)});
-  this.dom.addEventListener('touchstart',()=>{if(this.enabled)this.touchActive=true},{passive:true});
+  let lid=null,lx=0,ly=0;this.dom.style.touchAction='none';
+  this.dom.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&this.enabled&&lid===null){lid=e.pointerId;lx=e.clientX;ly=e.clientY}});
+  this.dom.addEventListener('pointermove',e=>{if(e.pointerId===lid&&this.enabled){this.yaw-=(e.clientX-lx)*.005*this.sensitivity;this.pitch=Math.max(-.8,Math.min(.5,this.pitch-(e.clientY-ly)*.004*this.sensitivity));lx=e.clientX;ly=e.clientY}});
+  const up=e=>{if(e.pointerId===lid)lid=null};this.dom.addEventListener('pointerup',up);this.dom.addEventListener('pointercancel',up);
  }
  reset(){this.position.set(0,0,5);this.velocity.set(0,0,0);this.hp=100;this.energy=100;this.surge=0;this.blinkCooldown=0;this.checkpoint.copy(this.position);this.root.position.copy(this.position);this.yaw=0}
  unlock(){if(document.pointerLockElement===this.dom)document.exitPointerLock?.()}
@@ -38,7 +41,7 @@ export class Player{
  update(dt){
   if(!this.enabled)return;
   this.blinkCooldown=Math.max(0,this.blinkCooldown-dt);this.energy=Math.min(100,this.energy+dt*5);
-  const f=(this.keys.has('KeyW')?1:0)-(this.keys.has('KeyS')?1:0),s=(this.keys.has('KeyD')?1:0)-(this.keys.has('KeyA')?1:0);
+  const st=this.stick||{x:0,y:0};let f=(this.keys.has('KeyW')?1:0)-(this.keys.has('KeyS')?1:0)-st.y,s=(this.keys.has('KeyD')?1:0)-(this.keys.has('KeyA')?1:0)+st.x;
   const forward=this.getForward(),right=new THREE.Vector3(Math.cos(this.yaw),0,-Math.sin(this.yaw));
   this.direction.copy(forward).multiplyScalar(f).add(right.multiplyScalar(s));if(this.direction.lengthSq()>0)this.direction.normalize();
   const speed=this.keys.has('ShiftLeft')||this.keys.has('ShiftRight')?8:6;
