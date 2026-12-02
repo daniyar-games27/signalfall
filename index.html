@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#101923">
+  <title>Signalfall Frontier</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <div id="game"></div>
+  <div id="vignette"></div>
+
+  <section id="title-screen" class="screen">
+    <div class="panel title-panel">
+      <div class="eyebrow">WAYFINDER GUILD • FIELD OPERATION 07</div>
+      <h1>SIGNALFALL<br><span>FRONTIER</span></h1>
+      <p class="subtitle">The relay is silent. The canyon is not.</p>
+      <button id="play-btn" class="primary">НАЧАТЬ МИССИЮ</button>
+      <button id="settings-btn" class="secondary">НАСТРОЙКИ</button>
+      <div class="small">3D ADVENTURE ACTION • SINGLE PLAYER</div>
+    </div>
+  </section>
+
+  <section id="settings-screen" class="screen hidden">
+    <div class="panel">
+      <div class="eyebrow">SYSTEM CONFIGURATION</div>
+      <h2>Настройки</h2>
+      <label>Громкость <input id="volume" type="range" min="0" max="1" step=".05" value=".45"></label>
+      <label>Чувствительность мыши <input id="sensitivity" type="range" min=".3" max="2" step=".1" value="1"></label>
+      <label>Качество
+        <select id="quality"><option value="high">Высокое</option><option value="medium">Среднее</option><option value="low">Низкое</option></select>
+      </label>
+      <button id="settings-back" class="primary">ГОТОВО</button>
+    </div>
+  </section>
+
+  <section id="pause-screen" class="screen hidden">
+    <div class="panel">
+      <div class="eyebrow">MISSION SUSPENDED</div><h2>Пауза</h2>
+      <button id="resume-btn" class="primary">ПРОДОЛЖИТЬ</button>
+      <button id="restart-btn" class="secondary">НАЧАТЬ ЗАНОВО</button>
+      <button id="pause-settings-btn" class="secondary">НАСТРОЙКИ</button>
+      <button id="main-menu-btn" class="secondary">ГЛАВНОЕ МЕНЮ</button>
+    </div>
+  </section>
+
+  <section id="result-screen" class="screen hidden">
+    <div class="panel">
+      <div class="eyebrow">WAYFINDER GUILD • REPORT</div><h2 id="result-title">МИССИЯ ВЫПОЛНЕНА</h2>
+      <p id="result-copy"></p>
+      <div id="result-stats" class="stats"></div>
+      <button id="result-restart" class="primary">ЕЩЁ РАЗ</button>
+      <button id="result-menu" class="secondary">ГЛАВНОЕ МЕНЮ</button>
+    </div>
+  </section>
+
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="brand">SF<span> / </span>07 <small>WAYFINDER GUILD</small></div>
+      <div id="objective" class="objective">НАЙДИТЕ СИГНАЛЬНЫЕ ЯДРА <b>0 / 3</b></div>
+      <div class="hud-right"><span id="cache-count">◇ 0 / 3</span><span id="lives">♥♥♥</span></div>
+    </div>
+    <div class="hud-bottom">
+      <div class="status">
+        <div class="status-label">VITALS <span id="hp-text">100</span></div><div class="bar"><i id="hp-bar"></i></div>
+        <div class="status-label">ENERGY <span id="energy-text">100</span></div><div class="bar energy"><i id="energy-bar"></i></div>
+      </div>
+      <div class="ability-row"><span id="blink-status">BLINK READY [Q]</span><span id="surge-status">RELAY SURGE [X]</span></div>
+    </div>
+    <div id="reticle"><i></i><b></b><i></i><b></b></div>
+    <div id="prompt"></div>
+    <div id="toast"></div>
+    <div class="controls-hint">WASD — движение · SHIFT — бег · SPACE — прыжок · ЛКМ — импульс · ПКМ — фокус · E — взаимодействие · Q — рывок · X — импульс · ESC — пауза</div>
+  </div>
+
+  <div id="mobile-controls" class="hidden">
+    <div id="stick-zone"><div id="stick"></div></div>
+    <div class="mobile-actions"><button data-action="fire">●</button><button data-action="jump">↑</button><button data-action="interact">E</button></div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
